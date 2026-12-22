@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>30 phút nói tiếng Anh</title>
-<meta name="claude:search" content="A daily 30-minute English speaking trainer with Vietnamese guidance. The learner recalls sentences, repeats sentence frames aloud, role-plays a conversation with Claude and gives a short talk that gets scores and two corrections. It has 17 scripted branching conversations where each answer changes the story, 134 audio dialogues that play one after another, an assessment page, a 12-week roadmap with five advanced stages after it, and a notebook of mistakes. Bright orange screens with large speech bubbles; similar to a language learning app or speaking coach.">
+<meta name="claude:search" content="A daily 30-minute English speaking trainer with Vietnamese guidance. The learner recalls sentences, repeats sentence frames aloud, role-plays a conversation with Claude and gives a short talk that gets scores and two corrections. It has 17 scripted branching conversations where each answer changes the story, 134 audio dialogues and 36 easy A2 stories for passive listening that play one after another, an assessment page, a 12-week roadmap with five advanced stages after it, and a notebook of mistakes. Bright orange screens with large speech bubbles; similar to a language learning app or speaking coach.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
@@ -380,7 +380,7 @@ function home(){ const n=nextDay(),l=lesson(n),G=grp(n),m=mins(),fx=fixes();
   <div style="width:100%;max-width:380px"><p style="margin-bottom:8px">Hôm nay ${m} / 30 phút</p><div class="count"><i style="width:${Math.min(100,m/.3)}%"></i></div></div></div>
   <div class="talk"><div class="b b1">${esc(l.r.l[0][0])}</div><div class="b b2">${esc(l.f[0][1])}<small>${esc(l.f[0][2])}</small></div></div></div></section>
   <section class="band stackv"><h2>30 phút hôm nay</h2>${plan(n)}</section>
-  <section class="band cols" style="padding-top:0"><div class="stackv"><h2>Lúc không nói được thì nghe</h2><p>${HEAR} hội thoại theo đúng chủ đề từng ngày. Hết bài này tự sang bài sau.</p><div class="row"><button data-a="homeplay">${au.paused?`Nghe bài ${cur}`:'Tạm dừng'}</button><a class="btn" href="#luyen-nghe">Xem danh sách</a></div></div>
+  <section class="band cols" style="padding-top:0"><div class="stackv"><h2>Lúc không nói được thì nghe</h2><p>${HEAR} hội thoại theo đúng chủ đề từng ngày${A2N>200?`, và ${A2N-200} chuyện A2 dễ hơn để nghe thụ động trước khi nói theo`:''}. Hết bài này tự sang bài sau.</p><div class="row"><button data-a="homeplay">${au.paused?`Nghe ${trkNo(cur)}`:'Tạm dừng'}</button>${A2N>200?`<button class="alt" data-a="series" data-s="a2">Nghe chuyện A2</button>`:''}<a class="btn" href="#luyen-nghe">Xem danh sách</a></div></div>
   <div class="stackv"><h2>Đánh giá</h2>${ev?bars(ev):'<p>Làm phần Nói tự do để có điểm đầu tiên về ngữ pháp, từ vựng, độ trôi chảy và ý.</p>'}<a href="#danh-gia" class="btn" style="justify-self:start">Mở trang đánh giá</a></div></section>
   <section class="band cols" style="padding-top:0"><div class="stackv"><h2>${G.name}: ${esc(G.t.toLowerCase())}</h2><ol class="days">${daysOf(G).map(d=>row(d,n)).join('')}</ol></div>
   <div class="stackv"><h2>Sổ sửa lỗi</h2>${fx.length?fx.slice(0,3).map(fixRow).join('')+`<a class="btn" style="justify-self:start" href="#so-loi">Xem cả ${fx.length} câu</a>`:'<p class="note">Chưa có câu nào. Sau mỗi bài nói, Claude chọn 2 lỗi đáng sửa nhất và cất vào đây. Hôm sau app sẽ hỏi lại đúng những câu đó.</p>'}</div></section>
@@ -405,6 +405,7 @@ function dayView(){ const n=R.n,l=made(n)||(ai?null:basic(n));
   <section class="band narrow stackv">${l?plan(n)+`<p>${esc(l.r.vi)}</p>`+(done(n).length===4?`<p class="note"><b>Bạn đã xong ngày ${n}.</b>${day(n).words?` Bài nói tự do dài nhất: ${day(n).words} từ.`:''}</p>`:''):
   `<p>Claude sẽ soạn bài nói theo chủ đề này và những lỗi trong sổ của bạn. Việc này mất khoảng 1 phút, rồi bài được lưu lại.</p><div class="row"><button data-a="gen">Soạn bài ngày ${n}</button><a class="btn" href="#day-${n}-warm" style="background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor">Dùng bài có sẵn</a></div><p id="genmsg" role="status"></p>`}
   ${l?.basic?'<p class="note small">Đây là bài có sẵn, dựng từ hội thoại nghe của ngày này. Bài soạn riêng và phần sửa lỗi cần mở app trong Claude.</p>':''}
+  ${n<=84&&A2N>=200+grp(n).k*3?`<div class="note stackv"><h3 style="font-size:20px;line-height:1.25">Nghe trước khi nói</h3><p>3 chuyện A2 của ${grp(n).name.toLowerCase()}: ${[2,1,0].map(j=>esc(NGHE[200+grp(n).k*3-j].t)).join(', ')}.</p><button class="alt" data-a="prelis" style="justify-self:start">Nghe chuyện của tuần này</button></div>`:''}
   ${treeCard(n,false)}
   ${l?`<div class="row"><a class="btn" href="#day-${n}-${STEPS[Math.max(0,STEPS.findIndex((_,i)=>!done(n).includes(i)))][0]}">${done(n).length===4?'Luyện lại':'Vào luyện'}</a>${done(n).length===4&&n<LAST?`<a class="btn" href="#day-${n+1}">Sang ngày ${n+1}</a>`:''}</div>`:''}</section>`}
 
@@ -486,33 +487,38 @@ async function review(b){ const my=token,msg=$('#rvmsg'); b.disabled=true;msg.te
 Object.assign(I,{pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>',go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',nx:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l9 6-9 6zM18.500 6v12" fill="currentColor"/></svg>',pv:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-9 6 9 6zM5.500 6v12" fill="currentColor"/></svg>'});
 /* số bài đã có file âm thanh */
 const HEAR=(()=>{let n=0;while(NGHE[n+1]?.s.length>1)n++;return n})();
-let cur=Math.min(HEAR,Math.max(1,+(docs.nghe?.last)||1)), loaded=0, ahead={n:0,url:''}, opt=LS.get('noi-nghe',{mode:'next',rate:1,vi:true}), lineNow=-2, auErr='', saver=null, urlNow='';
-const file=n=>'nghe/'+String(n).padStart(2,'0')+'.mp3', after=n=>n>=HEAR?1:n+1, mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
-const linesOf=n=>[...NGHE[n].l,...(n<8?DAYS[n-1].f.map(x=>[x[1],x[2]]):NGHE[n].k||[])];
+/* chuyện A2 nghe thụ động mang số 201 trở đi, mỗi tuần nền 3 chuyện */
+const A2N=(()=>{let n=200;while(NGHE[n+1]?.s.length>1)n++;return n})();
+const isA2=n=>n>200, seriesOf=n=>isA2(n)?[201,A2N]:[1,HEAR], trk=n=>isA2(n)?NGHE[n].t:topic(n), trkNo=n=>isA2(n)?'chuyện '+(n-200):'bài '+n;
+const fit=n=>{n=+n||1;return n>200&&A2N>200?Math.min(A2N,n):Math.min(HEAR,Math.max(1,n))};
+const grpA2=n=>GR[Math.floor((n-201)/3)], fresh=(a,z)=>{const h=docs.nghe?.done||[];for(let n=a;n<=z;n++)if(!h.includes(n))return n;return a};
+let rep=0, cur=fit(docs.nghe?.last), loaded=0, ahead={n:0,url:''}, opt=LS.get('noi-nghe',{mode:'next',rate:1,vi:true}), lineNow=-2, auErr='', saver=null, urlNow='';
+const file=n=>'nghe/'+String(n).padStart(2,'0')+'.mp3', after=n=>{const[a,z]=seriesOf(n);return n>=z?a:n+1}, before=n=>{const[a,z]=seriesOf(n);return n>a?n-1:z}, mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const linesOf=n=>isA2(n)?NGHE[n].l:[...NGHE[n].l,...(n<8?DAYS[n-1].f.map(x=>[x[1],x[2]]):NGHE[n].k||[])];
 async function prefetch(n){ if(ahead.n===n)return; if(ahead.url)URL.revokeObjectURL(ahead.url); ahead={n,url:''}; try{const b=await(await fetch(file(n))).blob();if(ahead.n===n&&b.size>1e4)ahead.url=URL.createObjectURL(b)}catch{} }
-function load(n,play){ const old=urlNow; cur=n;loaded=n;lineNow=-2;auErr=''; if(ahead.n===n&&ahead.url){au.src=urlNow=ahead.url;ahead={n:0,url:''}}else{au.src=file(n);urlNow=''} if(old)URL.revokeObjectURL(old);
+function load(n,play){ const old=urlNow; if(cur!==n)rep=0;cur=n;loaded=n;lineNow=-2;auErr=''; if(ahead.n===n&&ahead.url){au.src=urlNow=ahead.url;ahead={n:0,url:''}}else{au.src=file(n);urlNow=''} if(old)URL.revokeObjectURL(old);
   au.playbackRate=au.defaultPlaybackRate=opt.rate; if(play)playNow(); media(); put('nghe',{last:n}); if(R.v==='nghe')render() }
 function playNow(){ hush(); if(loaded!==cur){load(cur,true);return} auErr='';au.play().catch(e=>{if(e.name!=='AbortError'){auErr='Chưa phát được. Bạn bấm nút phát thêm lần nữa.';paint()}}) }
-function media(){ const m=navigator.mediaSession; if(!m)return; try{m.metadata=new MediaMetadata({title:`Bài ${cur}. ${topic(cur)}`,artist:'30 phút nói tiếng Anh',album:'Luyện nghe'});
-  const H={play:playNow,pause:()=>au.pause(),nexttrack:()=>load(after(cur),true),previoustrack:()=>load(cur>1?cur-1:HEAR,true),seekbackward:()=>{au.currentTime-=10},seekforward:()=>{au.currentTime+=10}};for(const k in H)try{m.setActionHandler(k,H[k])}catch{}}catch{} }
+function media(){ const m=navigator.mediaSession; if(!m)return; try{m.metadata=new MediaMetadata({title:`${isA2(cur)?'Chuyện '+(cur-200):'Bài '+cur}. ${trk(cur)}`,artist:'30 phút nói tiếng Anh',album:'Luyện nghe'});
+  const H={play:playNow,pause:()=>au.pause(),nexttrack:()=>load(after(cur),true),previoustrack:()=>load(before(cur),true),seekbackward:()=>{au.currentTime-=10},seekforward:()=>{au.currentTime+=10}};for(const k in H)try{m.setActionHandler(k,H[k])}catch{}}catch{} }
 au.onended=()=>{ const id='lis-'+today(); put('nghe',{done:[...new Set([...(docs.nghe?.done||[]),cur])]}); put(id,{secs:(docs[id]?.secs||0)+Math.round(NGHE[cur].d)});
-  if(opt.mode==='one'){au.currentTime=0;playNow()}else if(opt.mode==='next')load(after(cur),true);else paint() };
-au.onplaying=()=>{paint();prefetch(after(cur))}; au.onplay=au.onpause=()=>{paint();if(R.v==='home'){const b=$('[data-a=homeplay]');if(b)b.textContent=au.paused?`Nghe bài ${cur}`:'Tạm dừng'}}; au.ontimeupdate=()=>paint();
+  if(opt.mode==='one'||opt.mode==='x3'&&++rep<3){au.currentTime=0;playNow()}else if(opt.mode==='next'||opt.mode==='x3')load(after(cur),true);else paint() };
+au.onplaying=()=>{paint();prefetch(after(cur))}; au.onplay=au.onpause=()=>{paint();if(R.v==='home'){const b=$('[data-a=homeplay]');if(b)b.textContent=au.paused?`Nghe ${trkNo(cur)}`:'Tạm dừng'}}; au.ontimeupdate=()=>paint();
 au.onerror=()=>{ if(!loaded)return; auErr='Không tải được bài này. Kiểm tra mạng rồi bấm phát lại.';loaded=0;paint() };
 function paint(force){ if(R.v!=='nghe')return; const t=loaded===cur?au.currentTime:0,d=NGHE[cur].d,b=$('#pp'); if(!b)return;
   if(b.dataset.s!==String(au.paused)||force){b.dataset.s=au.paused;b.innerHTML=au.paused?I.go:I.pause;b.setAttribute('aria-label',au.paused?'Phát':'Tạm dừng')}
   const r=$('#seek'); if(document.activeElement!==r||!r.matches(':active'))r.value=t; $('#t0').textContent=mmss(t); $('#aumsg').textContent=auErr;
   let l=-1; if(loaded===cur)for(const[x,i]of NGHE[cur].s)if(x<=t+.05)l=i; if(l!==lineNow||force){lineNow=l;document.querySelectorAll('.lines li').forEach((e,i)=>e.classList.toggle('cur',i===l&&loaded===cur))} }
-function ngheView(){ const L=linesOf(cur),G=grp(cur),hd=docs.nghe?.done||[],m=Math.round((docs['lis-'+today()]?.secs||0)/60);
+function ngheView(){ const L=linesOf(cur),a2=isA2(cur),G=a2?grpA2(cur):grp(cur),hd=docs.nghe?.done||[],m=Math.round((docs['lis-'+today()]?.secs||0)/60);
   const seg=(k,o)=>`<div class="seg" role="group">${o.map(([v,t])=>`<button data-a="opt" data-k="${k}" data-v="${v}" aria-pressed="${String(opt[k])===String(v)}">${t}</button>`).join('')}</div>`;
-  return `<div class="band narrow bar field"><a href="#home">${I.back}Trang đầu</a><span>Hôm nay đã nghe ${m} phút</span></div><section class="band narrow field player" style="padding-top:8px"><div><p style="font-weight:600;margin-bottom:6px">Bài ${cur}, ${G.name.toLowerCase()}</p><h1>${esc(topic(cur))}</h1></div>
+  return `<div class="band narrow bar field"><a href="#home">${I.back}Trang đầu</a><span>Hôm nay đã nghe ${m} phút</span></div><section class="band narrow field player" style="padding-top:8px">${A2N>200?`<div><div class="seg" role="group" aria-label="Loại bài nghe"><button data-a="series" data-s="a2" aria-pressed="${a2}">Nghe thụ động A2</button><button data-a="series" data-s="bai" aria-pressed="${!a2}">Theo bài học</button></div></div>`:''}<div><p style="font-weight:600;margin-bottom:6px">${a2?'Chuyện '+(cur-200)+' (A2)':'Bài '+cur}, ${G.name.toLowerCase()}</p><h1>${esc(trk(cur))}</h1></div>
   <div><input type="range" id="seek" min="0" max="${NGHE[cur].d}" step="1" value="0" aria-label="Vị trí trong bài"><div class="time"><span id="t0">0:00</span><span>${mmss(NGHE[cur].d)}</span></div></div>
   <div class="keys"><button class="alt" data-a="prev" aria-label="Bài trước">${I.pv}</button><button class="alt" data-a="b10" aria-label="Lùi 10 giây">−10</button><button class="big" id="pp" data-a="pp" aria-label="Phát">${I.go}</button><button class="alt" data-a="f10" aria-label="Tới 10 giây">+10</button><button class="alt" data-a="nextt" aria-label="Bài sau">${I.nx}</button></div><p id="aumsg" role="status" style="text-align:center"></p>
-  <div class="row between">${seg('mode',[['next','Tự sang bài'],['one','Lặp bài'],['stop','Dừng sau bài']])}${seg('rate',[[.8,'0,8×'],[1,'1×'],[1.2,'1,2×']])}</div></section>
-  <section class="band narrow stackv"><p class="soft">Mỗi bài: nghe cả đoạn, nghe chậm từng câu kèm nghĩa, rồi nghe lại cả đoạn. Sau mỗi câu có khoảng lặng để bạn nói thầm theo.</p><label class="chk"><input type="checkbox" id="vi" ${opt.vi?'checked':''}>Hiện nghĩa tiếng Việt</label>
+  <div class="row between">${seg('mode',[['next','Sang bài'],['x3','3 lần'],['one','Lặp mãi'],['stop','Dừng']])}${seg('rate',[[.8,'0,8×'],[1,'1×'],[1.2,'1,2×']])}</div></section>
+  <section class="band narrow stackv"><p class="soft">${a2?'Bạn chỉ cần nghe, không phải nói theo. Mỗi chuyện: nghe cả chuyện, nghe từng câu kèm nghĩa, rồi nghe lại cả chuyện. Chọn "3 lần" để mỗi chuyện lặp lại 3 lần rồi mới sang chuyện sau.':'Mỗi bài: nghe cả đoạn, nghe chậm từng câu kèm nghĩa, rồi nghe lại cả đoạn. Sau mỗi câu có khoảng lặng để bạn nói thầm theo.'}</p><label class="chk"><input type="checkbox" id="vi" ${opt.vi?'checked':''}>Hiện nghĩa tiếng Việt</label>
   <ol class="lines">${L.map((x,i)=>`<li data-line="${i}"><b lang="en">${esc(x[0])}</b>${opt.vi?`<span class="soft">${esc(x[1])}</span>`:''}</li>`).join('')}</ol>
   ${saver?`<button class="alt" data-a="savemp3" style="justify-self:start">Lưu bài này về máy</button><p id="savemsg" class="small soft" role="status">Khi cần nghe không có mạng, mở file bằng app nghe nhạc.</p>`:''}</section>
-  <section class="band narrow stackv" style="padding-top:0"><h2>Tất cả bài nghe</h2><div>${GR.filter(g=>g.a<=HEAR).map(g=>`<details class="help" ${g===G?'open':''}><summary>${g.name}. ${esc(g.t)}</summary><div class="tracks">${daysOf(g).filter(d=>d<=HEAR).map(d=>`<button data-a="track" data-n="${d}" class="${d===cur?'cur':''}"><span>${d}. ${esc(topic(d))}</span><small>${hd.includes(d)?'Đã nghe':mmss(NGHE[d].d)}</small></button>`).join('')}</div></details>`).join('')}</div><p class="soft small">Giọng đọc do máy tạo. Tiếng Anh: Kokoro. Tiếng Việt: VieNeu-TTS, giọng Ngọc Huyền.</p></section>`}
+  <section class="band narrow stackv" style="padding-top:0"><h2>${a2?'Tất cả chuyện A2':'Tất cả bài nghe'}</h2><div>${a2?GR.slice(0,12).map((g,i)=>`<details class="help" ${g===G?'open':''}><summary>${g.name}. ${esc(g.t)}</summary><div class="tracks">${[0,1,2].map(j=>201+i*3+j).filter(d=>d<=A2N).map(d=>`<button data-a="track" data-n="${d}" class="${d===cur?'cur':''}"><span>${d-200}. ${esc(trk(d))}</span><small>${hd.includes(d)?'Đã nghe':mmss(NGHE[d].d)}</small></button>`).join('')}</div></details>`).join(''):GR.filter(g=>g.a<=HEAR).map(g=>`<details class="help" ${g===G?'open':''}><summary>${g.name}. ${esc(g.t)}</summary><div class="tracks">${daysOf(g).filter(d=>d<=HEAR).map(d=>`<button data-a="track" data-n="${d}" class="${d===cur?'cur':''}"><span>${d}. ${esc(topic(d))}</span><small>${hd.includes(d)?'Đã nghe':mmss(NGHE[d].d)}</small></button>`).join('')}</div></details>`).join('')}</div><p class="soft small">Giọng đọc do máy tạo. Tiếng Anh: Kokoro. Tiếng Việt: VieNeu-TTS, giọng Ngọc Huyền.</p></section>`}
 
 /* ---------- lời gọi Claude ---------- */
 function scripted(){ const l=lesson(R.n).r.l, k=V.turns.filter(t=>!t.me).length; if(k<l.length)V.turns.push({t:l[k][0],h:l[k][1],s:l[k][2]}); else {V.turns.push({t:"It was great talking with you. See you soon!"});V.over=true} }
@@ -565,7 +571,7 @@ const A={
   tback(){hush();V.p.pop();V.draft='';keep();render();treeSpeak()}, tredo(){hush();V={p:[],sec:V.sec};keep();render();scrollTo(0,0);treeSpeak()},
   async mvcopy(){const t=JSON.stringify({app:'noi-tieng-anh',docs}),m=$('#mvout');try{await navigator.clipboard.writeText(t);m.textContent='Đã chép. Sang nơi muốn chuyển đến và dán vào.'}catch{m.innerHTML='<label for="mvt">Máy chưa cho chép tự động. Bạn chọn hết và chép đoạn này:</label><textarea id="mvt" rows="4" readonly></textarea>';$('#mvt').value=t;$('#mvt').select()}},
   mvin(){const m=$('#mvmsg');let o;try{o=JSON.parse($('#mvin').value.trim())}catch{} if(o?.app!=='noi-tieng-anh'||!o.docs){m.textContent='Mã chưa đúng hoặc bị thiếu. Bạn chép lại toàn bộ mã rồi dán nhé.';return}
-    let c=0;for(const[k,v]of Object.entries(o.docs)){const d=cleanDoc(k,v);if(!d)continue;docs[k]=merge(docs[k],d);dirty.add(k);c++;push(k)} saveLocal();if(!loaded&&docs.nghe?.last)cur=Math.min(HEAR,docs.nghe.last);$('#mvin').value='';m.textContent=c?'Đã nhận. Ngày tiếp theo của bạn là ngày '+nextDay()+'.':'Mã này chưa có tiến độ nào.'},
+    let c=0;for(const[k,v]of Object.entries(o.docs)){const d=cleanDoc(k,v);if(!d)continue;docs[k]=merge(docs[k],d);dirty.add(k);c++;push(k)} saveLocal();if(!loaded&&docs.nghe?.last)cur=fit(docs.nghe.last);$('#mvin').value='';m.textContent=c?'Đã nhận. Ngày tiếp theo của bạn là ngày '+nextDay()+'.':'Mã này chưa có tiến độ nào.'},
   check(){check()}, peek(){V.peek=true;keep();render();autoRead()},
   again(){V.res=null;V.draft='';keep();render();autoRead()},
   own(){hush();V.own=true;V.res=null;V.draft='';keep();render();scrollTo(0,0)},
@@ -580,7 +586,9 @@ const A={
   talk2(){const t=val();if(!t)return need();V.w2=toks(t).length;put('d'+R.n,{words:Math.max(day(R.n).words||0,V.w2)});A.talkend()},
   talkend(){V.end=true;V.draft='';keep();render();scrollTo(0,0)},
   copy(b){navigator.clipboard.writeText(V.said).then(()=>b.textContent='Đã chép',()=>b.textContent='Không chép được')},
-  review, pp(){au.paused?playNow():au.pause()}, homeplay(){A.pp()}, nextt(){load(after(cur),true)}, prev(){au.currentTime>5&&loaded===cur?au.currentTime=0:load(cur>1?cur-1:HEAR,true)},
+  review, pp(){au.paused?playNow():au.pause()}, homeplay(){A.pp()}, nextt(){load(after(cur),true)}, prev(){au.currentTime>5&&loaded===cur?au.currentTime=0:load(before(cur),true)},
+  series(b){const a=b.dataset.s==='a2',on=!au.paused;if(a!==isA2(cur))load(a?fresh(201,A2N):fresh(1,HEAR),on);if(R.v!=='nghe')go('luyen-nghe');else render()},
+  prelis(){const a=198+grp(R.n).k*3;load(fresh(a,a+2),true);go('luyen-nghe')},
   b10(){au.currentTime=Math.max(0,au.currentTime-10)}, f10(){au.currentTime=Math.min(NGHE[cur].d-1,au.currentTime+10)}, track(b){load(+b.dataset.n,true);scrollTo(0,0)},
   opt(b){const k=b.dataset.k;opt[k]=k==='rate'?+b.dataset.v:b.dataset.v;LS.set('noi-nghe',opt);au.playbackRate=au.defaultPlaybackRate=opt.rate;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))},
   async savemp3(b){const m=$('#savemsg');b.disabled=true;try{const d=await(await fetch(file(cur))).blob();await saver.save({filename:`bai-nghe-${String(cur).padStart(2,'0')}.mp3`,data:d});m.textContent='Đã lưu.'}catch(e){m.textContent='Chưa lưu được file. Bạn thử lại nhé.'}b.disabled=false},
@@ -610,6 +618,6 @@ use('dictation').then(d=>{ if(!d)return; mic.dict=d;
   const c=db.collection('data/users/'+id); let first=true;
   c.onSnapshot(s=>{ if(s.metadata?.fromCache)return; let ch=false;
     s.docs.forEach(d=>{const r=d.data(),l=docs[d.id];const m=dirty.has(d.id)?merge(l,r):r;if(JSON.stringify(m)!==JSON.stringify(l)){docs[d.id]=m;ch=true}});
-    if(!loaded&&docs.nghe?.last)cur=docs.nghe.last; saveLocal(); if(first){first=false;col=c;[...dirty].forEach(push)} if(ch&&idle())render() },()=>{}) })();
+    if(!loaded&&docs.nghe?.last)cur=fit(docs.nghe.last); saveLocal(); if(first){first=false;col=c;[...dirty].forEach(push)} if(ch&&idle())render() },()=>{}) })();
 }
 </script></body></html>
